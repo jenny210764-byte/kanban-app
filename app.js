@@ -5,11 +5,12 @@
 
   const VALID_STATUSES = ["todo", "process", "done"];
   const VALID_CATEGORIES = ["work", "life"];
-  const VALID_PRIORITIES = ["high", "medium", "low"];
+  const VALID_PRIORITIES = ["urgent", "high", "medium", "low"];
 
-  const PRIORITY_RANK = { high: 0, medium: 1, low: 2 };
+  const PRIORITY_RANK = { urgent: 0, high: 1, medium: 2, low: 3 };
 
   const PRIORITY_LABELS = {
+    urgent: "急件",
     high: "High",
     medium: "Medium",
     low: "Low",
@@ -109,7 +110,7 @@
   }
 
   function compareTasks(a, b) {
-    const rankDiff = (PRIORITY_RANK[a.priority] ?? 1) - (PRIORITY_RANK[b.priority] ?? 1);
+    const rankDiff = (PRIORITY_RANK[a.priority] ?? 2) - (PRIORITY_RANK[b.priority] ?? 2);
     if (rankDiff !== 0) {
       return rankDiff;
     }

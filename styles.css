@@ -21,9 +21,13 @@
   --dot-done: #5B7347;
 
   /* Priority colors */
-  --priority-high-text: #9E3326;
-  --priority-high-bg: #FBEAE6;
-  --priority-high-border: #C85A48;
+  --priority-urgent-text: #B42318;
+  --priority-urgent-bg: #FDECEC;
+  --priority-urgent-border: #D92D20;
+
+  --priority-high-text: #9A4316;
+  --priority-high-bg: #FBF0E6;
+  --priority-high-border: #D4703A;
 
   --priority-medium-text: #8F5A1C;
   --priority-medium-bg: #FAF0DF;
@@ -418,6 +422,15 @@ body {
   cursor: grabbing;
 }
 
+.task-card[data-priority="urgent"] {
+  border-left-color: var(--priority-urgent-border);
+  background-color: #FFF8F7;
+}
+
+.task-card[data-priority="urgent"] .task-text {
+  color: var(--priority-urgent-text);
+}
+
 .task-card[data-priority="high"] {
   border-left-color: var(--priority-high-border);
 }
@@ -522,6 +535,11 @@ body {
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.badge-priority-urgent {
+  color: var(--priority-urgent-text);
+  background-color: var(--priority-urgent-bg);
 }
 
 .badge-priority-high {
